@@ -49,7 +49,10 @@ class ExaminerProvisioner extends \LORIS\Data\Provisioners\DBRowProvisioner
                 e.examinerID as ID,
                 e.radiologist as Radiologist,
                 GROUP_CONCAT(DISTINCT tn.full_name SEPARATOR ', ') as
-                    Certification
+                    Certification,
+                (SELECT GROUP_CONCAT(centerID)
+                    FROM examiners_psc_rel
+                    WHERE examinerID=e.examinerID) as allCenterIds
                 FROM examiners e
                     LEFT JOIN examiners_psc_rel epr ON
                         (epr.examinerID=e.examinerID)
@@ -86,6 +89,11 @@ class ExaminerProvisioner extends \LORIS\Data\Provisioners\DBRowProvisioner
         }
 
         $row['centerIds'] = $cids;
+        $row['canEdit']   = EditExaminer::canEdit(
+            \NDB_Factory::singleton()->user(),
+            explode(',', $row['allCenterIds'])
+        );
+        unset($row['allCenterIds']);
         return new ExaminerRow($row, $cids, $pids);
     }
 }

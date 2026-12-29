@@ -133,12 +133,17 @@ class ExaminerIndex extends Component {
    * Convert visible site IDs into site labels.
    *
    * @param {string[]|number[]} siteIds - examiner site IDs
+   * @param {boolean} canEdit - false if the examiner also has other sites
    * @return {string[]}
    */
-  mapVisibleSiteNames(siteIds) {
+  mapVisibleSiteNames(siteIds, canEdit) {
+    const {t} = this.props;
     const visibleSites = this.getVisibleSites();
-    return this.filterVisibleSiteIds(siteIds)
+    const siteNames = this.filterVisibleSiteIds(siteIds)
       .map((centerId) => visibleSites[centerId]);
+    return canEdit
+      ? siteNames
+      : [...siteNames, t('other sites (not visible to you)', {ns: 'examiner'})];
   }
 
   /**
@@ -218,7 +223,7 @@ class ExaminerIndex extends Component {
     let result = <td>{cell}</td>;
 
     if (column === 'Examiner' || column === labelExaminer) {
-      if (this.state.data.fieldOptions.useCertification) {
+      if (this.state.data.fieldOptions.useCertification && row.canEdit) {
         const url = loris.BaseURL + '/examiner/editExaminer/?identifier=' +
                     (row.ID || row[labelID]);
         result = <td><a href={url}>{cell}</a></td>;
@@ -231,7 +236,7 @@ class ExaminerIndex extends Component {
         result = <td>{t('None', {ns: 'loris'})}</td>;
       }
     } else if (column === 'Site' || column === labelSite) {
-      const siteNames = this.mapVisibleSiteNames(cell);
+      const siteNames = this.mapVisibleSiteNames(cell, row.canEdit);
       result = (
         <td>{siteNames.join(', ')}</td>
       );
@@ -252,15 +257,16 @@ class ExaminerIndex extends Component {
    *
    * @param {string} column - column label
    * @param {*} cell - raw cell value
+   * @param {Array} row - raw row values
    * @return {*} mapped cell value
    */
-  mapCSVCell(column, cell) {
+  mapCSVCell(column, cell, row) {
     const {t} = this.props;
     const labelCertification = t('Certification', {ns: 'examiner'});
     const labelSite = t('Site', {ns: 'loris', count: 1});
 
     if (column === labelSite) {
-      return this.mapVisibleSiteNames(cell).join(', ');
+      return this.mapVisibleSiteNames(cell, row[6]).join(', ');
     }
 
     if (column === labelCertification && cell === null) {
@@ -396,6 +402,7 @@ class ExaminerIndex extends Component {
       }},
       {label: t('Certification', {ns: 'examiner'}),
         show: this.state.data.fieldOptions.useCertification},
+      {label: 'canEdit', show: false},
     ];
     const actions = [
       {

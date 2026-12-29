@@ -49,6 +49,9 @@ msgstr "認証"
 msgid "This user has no site affiliations"
 msgstr "このユーザーにはサイト所属がありません。"
 
+msgid "other sites (not visible to you)"
+msgstr "その他のサイト（閲覧できません）"
+
 msgid "Edit Certification for"
 msgstr "認定を編集:"
 

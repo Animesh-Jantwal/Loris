@@ -53,6 +53,9 @@ msgstr "Certification"
 msgid "This user has no site affiliations"
 msgstr "Cet utilisateur n'est affilié à aucun site."
 
+msgid "other sites (not visible to you)"
+msgstr "autres sites (non visibles pour vous)"
+
 #, fuzzy
 msgid "Edit Certification for"
 msgstr "Modifier la certification pour"

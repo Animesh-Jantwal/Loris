@@ -49,6 +49,9 @@ msgstr "认证"
 msgid "This user has no site affiliations"
 msgstr "该用户没有站点隶属关系"
 
+msgid "other sites (not visible to you)"
+msgstr "其他站点（您无法查看）"
+
 msgid "Edit Certification for"
 msgstr "编辑认证"
 

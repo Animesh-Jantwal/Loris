@@ -34,7 +34,8 @@ is sufficient to have access to the module.
 
 examiner_view
  - This permission gives the user viewing and editing access to all 
- examiners and certifications within their own site
+ examiners and certifications within their own site. An examiner who also
+ belongs to other sites can be viewed but not edited.
 
 examiner_multisite
  - This permission gives the user viewing and editing access to all 

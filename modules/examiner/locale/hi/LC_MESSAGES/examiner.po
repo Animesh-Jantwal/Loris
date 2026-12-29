@@ -46,6 +46,9 @@ msgstr "प्रमाणन"
 msgid "This user has no site affiliations"
 msgstr "इस उपयोगकर्ता की कोई साइट संबद्धता नहीं है।"
 
+msgid "other sites (not visible to you)"
+msgstr "अन्य साइटें (जो आपको दिखाई नहीं देतीं)"
+
 msgid "Edit Certification for"
 msgstr "के लिए प्रमाणन संपादित करें"
 

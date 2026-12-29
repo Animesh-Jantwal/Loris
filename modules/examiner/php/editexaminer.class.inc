@@ -61,17 +61,30 @@ class EditExaminer extends \NDB_Form
                 $centerIDs[] = $row['centerID'];
             }
 
-            // Access is only granted if user sites are a superset of examiner sites
-            // considering that certification changes affect all sites
-            $permitted         = $user->hasPermission('examiner_view')
-                && empty(array_diff($centerIDs, $user->getCenterIDs()));
-            $permittedAllSites
-                = $user->hasPermission('examiner_multisite');
-            return $permitted || $permittedAllSites;
+            return self::canEdit($user, $centerIDs);
         }
         throw new \ConfigurationException(
             "Certification Disabled in config.xml"
         );
+    }
+
+    /**
+     * Checks if the user can edit an examiner who belongs to the given sites
+     *
+     * @param \User $user      The user whose access is being checked
+     * @param array $centerIDs The IDs of all the sites of the examiner
+     *
+     * @return bool
+     */
+    public static function canEdit(\User $user, array $centerIDs) : bool
+    {
+        // Access is only granted if user sites are a superset of examiner sites
+        // considering that certification changes affect all sites
+        $permitted         = $user->hasPermission('examiner_view')
+            && empty(array_diff($centerIDs, $user->getCenterIDs()));
+        $permittedAllSites
+            = $user->hasPermission('examiner_multisite');
+        return $permitted || $permittedAllSites;
     }
 
     /**

@@ -48,6 +48,9 @@ msgstr ""
 msgid "This user has no site affiliations"
 msgstr ""
 
+msgid "other sites (not visible to you)"
+msgstr ""
+
 msgid "Edit Certification for"
 msgstr ""
 

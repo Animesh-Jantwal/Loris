@@ -22,3 +22,6 @@
     e. Try to change either the BMI or Radiology Review back to the "N/A" option and check that an error message appears.     
     f. Change the status of either BMI or Radiology Review to "Certified" and return to the examiner list page. Check
     that the examiner now has that certification listed.   
+    g. Log in as a user who has the `examiner_view` permission but not `examiner_multisite`. Check that the name of an
+    examiner who also belongs to other sites is not a link, and that the Site column and the CSV show "other sites (not
+    visible to you)". Check that the name of an examiner who only belongs to the sites of this user is still a link.

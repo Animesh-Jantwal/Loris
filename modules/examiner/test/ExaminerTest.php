@@ -194,5 +194,59 @@ class ExaminerTest extends LorisIntegrationTest
             '1 row'
         );
     }
+
+    /**
+     * Tests that the Site column shows when an examiner has sites that the
+     * user does not have access to
+     *
+     * @return void
+     */
+    function testExaminerWithOtherSites()
+    {
+        $this->DB->insert('examiners', ['full_name' => 'Test_Examiner']);
+        $examinerID = $this->DB->getLastInsertId();
+        $ownSite    = ['examinerID' => $examinerID, 'centerID' => 1];
+        $otherSite  = ['examinerID' => $examinerID, 'centerID' => 2];
+
+        $this->setupPermissions(['examiner_view']);
+        $this->DB->insert('examiners_psc_rel', $ownSite);
+        $this->_assertExaminerSites('Data Coordinating Center');
+
+        $this->DB->insert('examiners_psc_rel', $otherSite);
+        $this->_assertExaminerSites(
+            'Data Coordinating Center, other sites (not visible to you)'
+        );
+
+        $this->DB->update('examiners_psc_rel', ['active' => 'N'], $otherSite);
+        $this->_assertExaminerSites(
+            'Data Coordinating Center, other sites (not visible to you)'
+        );
+
+        $this->DB->update('examiners_psc_rel', ['active' => 'Y'], $otherSite);
+        $this->setupPermissions(['examiner_multisite']);
+        $this->_assertExaminerSites('Data Coordinating Center, Montreal');
+
+        $this->resetPermissions();
+    }
+
+    /**
+     * Asserts the content of the Site column for the test examiner
+     *
+     * @param string $expected The expected content
+     *
+     * @return void
+     */
+    private function _assertExaminerSites(string $expected): void
+    {
+        $this->safeGet($this->url . '/examiner/?examiner=Test_Examiner');
+        $this->assertEquals(
+            $expected,
+            $this->safeFindElement(
+                WebDriverBy::xPath(
+                    "//*[@id='dynamictable']/tbody/tr[td='Test_Examiner']/td[4]"
+                )
+            )->getText()
+        );
+    }
 }
 
